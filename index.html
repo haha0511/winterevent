@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>산타의 겨울 질주</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="산타의 겨울 질주 홈">🎅 <span>산타의 겨울 질주</span></a>
+      <div class="wallet">🪙 <span id="coinTotal">0</span></div>
+    </header>
+
+    <section class="game-panel">
+      <div class="hud">
+        <div class="hud-item"><small>점수</small><strong id="score">0</strong></div>
+        <div class="hud-item"><small>이번 판 코인</small><strong id="runCoins">0</strong></div>
+        <div class="hud-item"><small>보호 효과</small><strong id="status">없음</strong></div>
+      </div>
+      <div class="stage">
+        <canvas id="gameCanvas" width="480" height="700" aria-label="산타 썰매 게임 화면"></canvas>
+
+        <div class="screen" id="homeScreen">
+          <div class="screen-card">
+            <div class="big-emoji">🎄</div>
+            <h1>산타의 겨울 질주</h1>
+            <p>장애물을 피하고 코인과 아이템을 모아 봐!</p>
+            <button class="primary" id="playButton">게임 시작</button>
+            <button class="secondary" id="shopButton">🛷 썰매 상점</button>
+            <p class="help">← → 방향키 또는 A / D 키로 이동</p>
+          </div>
+        </div>
+
+        <div class="screen hidden" id="gameOverScreen">
+          <div class="screen-card">
+            <div class="big-emoji">☃️</div>
+            <h2>이번 질주는 끝!</h2>
+            <p>최종 점수 <strong id="finalScore">0</strong></p>
+            <p>획득 코인 <strong id="finalCoins">0</strong>개</p>
+            <button class="primary" id="retryButton">다시 도전</button>
+            <button class="secondary" id="homeButton">처음으로</button>
+          </div>
+        </div>
+
+        <div class="screen hidden" id="shopScreen">
+          <div class="shop-card">
+            <div class="shop-heading">
+              <div><h2>🛷 썰매 상점</h2><p>코인으로 썰매 색상을 바꿔 보자!</p></div>
+              <div class="shop-wallet">🪙 <span id="shopCoinTotal">0</span></div>
+            </div>
+            <div id="sledList" class="sled-list"></div>
+            <button class="secondary full" id="closeShopButton">돌아가기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="move-button" id="leftButton" aria-label="왼쪽 이동">◀</button>
+        <span>좌우로 움직여 장애물을 피하세요</span>
+        <button class="move-button" id="rightButton" aria-label="오른쪽 이동">▶</button>
+      </div>
+    </section>
+
+    <section class="legend">
+      <h2>아이템 안내</h2>
+      <div class="legend-grid">
+        <div class="legend-item"><span>⭐</span><div><b>별</b><small>장애물 충돌 1회 무시</small></div></div>
+        <div class="legend-item"><span>🧦</span><div><b>산타 양말</b><small>10초 동안 무적</small></div></div>
+        <div class="legend-item"><span>🍪</span><div><b>쿠키</b><small>10초 동안 점수 2배</small></div></div>
+        <div class="legend-item"><span>🪙</span><div><b>코인</b><small>모으면 상점에서 사용 가능</small></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
